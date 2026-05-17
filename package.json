@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "electron": "wait-on http://localhost:3000 && electron ./electron.mjs",
     "desktop": "NEXT_PUBLIC_BACKGROUND_IMAGE_PATH=\"\" run-p dev electron",
+    "dist": "next build && electron-builder --win --publish never",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
@@ -96,6 +97,7 @@
     "@types/uuid": "^10.0.0",
     "autoprefixer": "^10.4.23",
     "electron": "^39.2.7",
+    "electron-builder": "^26.8.1",
     "electron-is-dev": "^3.0.1",
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.1.1",
@@ -121,5 +123,42 @@
   },
   "engines": {
     "node": "24.x"
+  },
+  "build": {
+    "appId": "com.aituberkit.app",
+    "productName": "AITuberKit",
+    "copyright": "Copyright © 2024",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/next/**/*",
+      "node_modules/@next/**/*"
+    ],
+    "files": [
+      ".next/**/*",
+      "public/**/*",
+      "locales/**/*",
+      "electron.mjs",
+      "preload.js",
+      "next.config.js",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/.cache/**/*",
+      "!node_modules/electron/**/*",
+      "!node_modules/electron-builder/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AITuberKit"
+    },
+    "directories": {
+      "output": "release"
+    }
   }
 }

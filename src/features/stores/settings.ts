@@ -156,6 +156,11 @@ interface Integrations {
   conversationContinuityPromptSleep: string
   onecommePort: number
   youtubeCommentInterval: number
+  twitchMode: boolean
+  twitchChannel: string
+  twitchOAuthToken: string
+  twitchPlaying: boolean
+  twitchCommentInterval: number
 }
 
 interface Character {
@@ -461,6 +466,12 @@ const getInitialValuesFromEnv = (): SettingsState => ({
     parseInt(process.env.NEXT_PUBLIC_ONECOMME_PORT || '11180') || 11180,
   youtubeCommentInterval:
     parseInt(process.env.NEXT_PUBLIC_YOUTUBE_COMMENT_INTERVAL || '10') || 10,
+  twitchMode: process.env.NEXT_PUBLIC_TWITCH_MODE === 'true' ? true : false,
+  twitchChannel: process.env.NEXT_PUBLIC_TWITCH_CHANNEL || '',
+  twitchOAuthToken: process.env.NEXT_PUBLIC_TWITCH_OAUTH_TOKEN || '',
+  twitchPlaying: false,
+  twitchCommentInterval:
+    parseInt(process.env.NEXT_PUBLIC_TWITCH_COMMENT_INTERVAL || '3') || 3,
 
   // Character
   characterName: process.env.NEXT_PUBLIC_CHARACTER_NAME || 'CHARACTER',
@@ -935,6 +946,10 @@ const settingsStore = create<SettingsState>()(
         youtubeCommentSource: state.youtubeCommentSource,
         onecommePort: state.onecommePort,
         youtubeCommentInterval: state.youtubeCommentInterval,
+        twitchMode: state.twitchMode,
+        twitchChannel: state.twitchChannel,
+        twitchOAuthToken: state.twitchOAuthToken,
+        twitchCommentInterval: state.twitchCommentInterval,
         conversationContinuityMode: state.conversationContinuityMode,
         conversationContinuityNewTopicThreshold:
           state.conversationContinuityNewTopicThreshold,

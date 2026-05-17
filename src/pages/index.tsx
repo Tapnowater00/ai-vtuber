@@ -21,6 +21,7 @@ import settingsStore from '@/features/stores/settings'
 import '@/lib/i18n'
 import { buildUrl } from '@/utils/buildUrl'
 import { YoutubeManager } from '@/components/youtubeManager'
+import { TwitchManager } from '@/components/twitchManager'
 import { MemoryServiceInitializer } from '@/components/memoryServiceInitializer'
 import toastStore from '@/features/stores/toast'
 import { usePresetLoader } from '@/features/presets/usePresetLoader'
@@ -124,6 +125,7 @@ const Home = () => {
       <Toasts />
       <WebSocketManager />
       <YoutubeManager />
+      <TwitchManager />
       <MemoryServiceInitializer />
       <CharacterPresetMenu />
       <ImageOverlay />

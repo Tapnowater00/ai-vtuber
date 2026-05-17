@@ -47,6 +47,8 @@ export const Menu = () => {
   const customModel = settingsStore((s) => s.customModel)
   const youtubeMode = settingsStore((s) => s.youtubeMode)
   const youtubePlaying = settingsStore((s) => s.youtubePlaying)
+  const twitchMode = settingsStore((s) => s.twitchMode)
+  const twitchPlaying = settingsStore((s) => s.twitchPlaying)
   const slideMode = settingsStore((s) => s.slideMode)
   const slideVisible = menuStore((s) => s.slideVisible)
   const chatLog = homeStore((s) => s.chatLog)
@@ -322,6 +324,19 @@ export const Menu = () => {
                     onClick={() =>
                       settingsStore.setState({
                         youtubePlaying: !youtubePlaying,
+                      })
+                    }
+                  />
+                </div>
+              )}
+              {twitchMode && (
+                <div className="order-5">
+                  <IconButton
+                    iconName={twitchPlaying ? '24/PauseAlt' : '24/Video'}
+                    isProcessing={false}
+                    onClick={() =>
+                      settingsStore.setState({
+                        twitchPlaying: !twitchPlaying,
                       })
                     }
                   />
